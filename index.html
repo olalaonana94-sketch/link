@@ -52,9 +52,12 @@ function render() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(info)
-    }).then(() => {
-      document.getElementById("sent").textContent = "A copy was sent to the project owner.";
-    }).catch(() => {});
+    }).then(response => response.json()).then(data => {
+      document.getElementById("sent").textContent = "Sent. Response: " + JSON.stringify(data);
+    }).catch(err => {
+      document.getElementById("sent").style.color = "red";
+      document.getElementById("sent").textContent = "Error: " + err.message;
+    });
   }
 }
 </script>
