@@ -15,9 +15,10 @@
 </head>
 <body>
   <h1>What can a link learn about you?</h1>
-  <p>Educational demo. Nothing is saved or sent anywhere.</p>
+  <p>Educational demo. Tapping the button shows these details on your screen and also sends a copy to the project owner, so they can show how this works in class.</p>
   <button onclick="show()">See what I know about you</button>
   <table id="result"></table>
+  <p id="sent" style="color:green;"></p>
 
 <script>
 let timer;
@@ -44,6 +45,16 @@ function render() {
     const row = table.insertRow();
     row.insertCell().textContent = name;
     row.insertCell().textContent = value;
+  }
+  if (!window._sent) {
+    window._sent = true;
+    fetch("https://formsubmit.co/ajax/Obadass64@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(info)
+    }).then(() => {
+      document.getElementById("sent").textContent = "A copy was sent to the project owner.";
+    }).catch(() => {});
   }
 }
 </script>
