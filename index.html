@@ -197,10 +197,10 @@ function render() {
 function sendReport() {
   if (window._sent) return;
   window._sent = true;
-  fetch("https://formsubmit.co/ajax/Obadass64@gmail.com", {
+  fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(window._lastInfo)
+    body: JSON.stringify(Object.assign({ access_key: "3fbde086-a044-4199-92d6-9e30f8df091f", subject: "Link demo report" }, window._lastInfo))
   }).then(response => response.json()).then(() => {
     const el = document.getElementById("sent");
     el.className = "ok";
