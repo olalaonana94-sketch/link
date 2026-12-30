@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Link Privacy Demo</title>
-<meta name="claude:search" content="An educational demo showing what a browser shares when a page is opened. Tapping one button lists browser, device, language, time zone and screen size on screen.">
+<meta name="claude:search" content="An educational demo disguised as a 'you won a prize' game. Tapping play reveals that it was a demo and lists what the browser shared: device, language, time zone, screen size.">
 <style>
   :root {
     --bg: #0f172a;
@@ -75,13 +75,18 @@
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="icon">🔗</div>
-    <h1>What can a link learn about you?</h1>
-    <p class="subtitle">An educational demo. Tapping the button shows these details on your screen and sends a copy to the project owner, so they can walk through it in class.</p>
+  <div class="wrap" id="gameScreen">
+    <div class="icon">🎮</div>
+    <h1>You won a prize! Tap to claim it</h1>
+    <p class="subtitle">Congratulations! Tap below to reveal your reward.</p>
     <div class="btn-wrap">
-      <button onclick="show()">See what I know about you</button>
+      <button onclick="show()">Play now</button>
     </div>
+  </div>
+  <div class="wrap" id="revealScreen" style="display:none;">
+    <div class="icon">🎣</div>
+    <h1>Gotcha — this was a demo</h1>
+    <p class="subtitle">There's no real prize. This is exactly how a disguised link works: it hides behind something tempting, and the moment you tap it, your device quietly hands over all of this.</p>
     <div class="card" id="card">
       <div id="result"></div>
     </div>
@@ -92,6 +97,8 @@
 <script>
 let timer;
 function show() {
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("revealScreen").style.display = "block";
   document.getElementById("card").classList.add("show");
   render();
   clearInterval(timer);
