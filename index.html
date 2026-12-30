@@ -117,9 +117,6 @@ function render() {
     "Touchscreen": navigator.maxTouchPoints > 0 ? "Yes" : "No",
     "Prefers dark mode": window.matchMedia("(prefers-color-scheme: dark)").matches ? "Yes" : "No",
     "Cookies enabled": navigator.cookieEnabled ? "Yes" : "No",
-    "Network type": (navigator.connection && navigator.connection.effectiveType) || "Not shared by this browser",
-    "Connection speed": (navigator.connection && navigator.connection.downlink) ? navigator.connection.downlink + " Mbps (estimate)" : "Not shared by this browser",
-    "Battery level": window._battery ? window._battery : "Checking…",
     "Time now (live)": new Date().toLocaleString(),
     "Came from": document.referrer || "Not available",
     "Tracking code in link": new URLSearchParams(location.search).get("id") || "None",
@@ -155,18 +152,6 @@ function render() {
         render();
         sendReport();
       });
-  }
-  if (!window._battery_checked) {
-    window._battery_checked = true;
-    if (navigator.getBattery) {
-      navigator.getBattery().then(b => {
-        window._battery = Math.round(b.level * 100) + "% " + (b.charging ? "(charging)" : "");
-        render();
-      });
-    } else {
-      window._battery = "Not shared by this browser";
-      render();
-    }
   }
 }
 
