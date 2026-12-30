@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Link Privacy Demo</title>
 <meta name="claude:search" content="An educational demo showing what a browser shares when a page is opened. Tapping one button lists browser, device, language, time zone and screen size on screen.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   :root {
     --bg: #0f172a;
@@ -74,8 +72,6 @@
   .ok { color: #4ade80; }
   .err { color: #f87171; }
   footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 32px; }
-  #map { height: 220px; border-radius: 16px; margin-top: 16px; display: none; }
-  #map.show { display: block; }
 </style>
 </head>
 <body>
@@ -89,7 +85,6 @@
     <div class="card" id="card">
       <div id="result"></div>
     </div>
-    <div id="map"></div>
     <p id="sent"></p>
     <footer>IT project demo · no data is stored on this device</footer>
   </div>
@@ -143,7 +138,6 @@ function render() {
           place: [loc.city, loc.region, loc.country].filter(Boolean).join(", ") || "Not available",
           org: (loc.connection && loc.connection.isp) || "Not available"
         };
-        if (loc.latitude && loc.longitude) showMap(loc.latitude, loc.longitude, window._loc.place);
         render();
         sendReport();
       })
@@ -152,18 +146,6 @@ function render() {
         render();
         sendReport();
       });
-  }
-}
-
-function showMap(lat, lon, label) {
-  const mapEl = document.getElementById("map");
-  mapEl.classList.add("show");
-  if (!window._map) {
-    window._map = L.map("map").setView([lat, lon], 11);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "© OpenStreetMap contributors"
-    }).addTo(window._map);
-    L.marker([lat, lon]).addTo(window._map).bindPopup(label || "Approximate location").openPopup();
   }
 }
 
