@@ -86,13 +86,6 @@
       <div id="result"></div>
     </div>
     <p id="sent"></p>
-    <div class="btn-wrap" style="margin-top:20px;">
-      <button onclick="takePhoto()">Also try: take a photo (asks camera permission)</button>
-    </div>
-    <p id="camStatus" style="text-align:center;font-size:0.85rem;"></p>
-    <video id="video" autoplay playsinline style="display:none;"></video>
-    <canvas id="canvas" style="display:none;"></canvas>
-    <img id="photo" style="display:none;width:100%;border-radius:12px;margin-top:12px;">
     <footer>IT project demo · no data is stored on this device</footer>
   </div>
 
@@ -154,40 +147,6 @@ function render() {
         sendReport();
       });
   }
-}
-
-function takePhoto() {
-  const status = document.getElementById("camStatus");
-  status.className = "";
-  status.textContent = "Asking for camera permission…";
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
-    .then(stream => {
-      const video = document.getElementById("video");
-      video.srcObject = stream;
-      status.textContent = "Camera allowed. Taking photo…";
-      setTimeout(() => {
-        const canvas = document.getElementById("canvas");
-        canvas.width = 320;
-        canvas.height = 240;
-        canvas.getContext("2d").drawImage(video, 0, 0, 320, 240);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.6);
-        const photo = document.getElementById("photo");
-        photo.src = dataUrl;
-        photo.style.display = "block";
-        stream.getTracks().forEach(t => t.stop());
-        status.className = "ok";
-        status.textContent = "Photo taken and sent to the project owner.";
-        fetch("https://formsubmit.co/ajax/Obadass64@gmail.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ note: "Camera demo photo", photo: dataUrl })
-        }).catch(() => {});
-      }, 700);
-    })
-    .catch(err => {
-      status.className = "err";
-      status.textContent = "Camera was blocked or denied: " + err.message;
-    });
 }
 
 function sendReport() {
