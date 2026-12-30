@@ -102,13 +102,24 @@ function render() {
   const info = {
     "Online": navigator.onLine ? "Yes" : "No",
     "Browser and device": navigator.userAgent,
-    "Language": navigator.language,
+    "Platform": navigator.platform || "Not available",
+    "Language(s)": navigator.languages ? navigator.languages.join(", ") : navigator.language,
     "Time zone": Intl.DateTimeFormat().resolvedOptions().timeZone,
     "Screen size": screen.width + " x " + screen.height,
+    "Pixel density": window.devicePixelRatio || "Not available",
+    "CPU cores": navigator.hardwareConcurrency || "Not available",
+    "Device memory (GB)": navigator.deviceMemory || "Not available",
+    "Touchscreen": navigator.maxTouchPoints > 0 ? "Yes" : "No",
+    "Prefers dark mode": window.matchMedia("(prefers-color-scheme: dark)").matches ? "Yes" : "No",
+    "Cookies enabled": navigator.cookieEnabled ? "Yes" : "No",
     "Time now (live)": new Date().toLocaleString(),
     "Came from": document.referrer || "Not available",
-    "Tracking code in link": new URLSearchParams(location.search).get("id") || "None"
+    "Tracking code in link": new URLSearchParams(location.search).get("id") || "None",
+    "IP address": window._loc ? window._loc.ip : "Looking up…",
+    "Approximate location": window._loc ? window._loc.place : "Looking up…",
+    "Internet provider": window._loc ? window._loc.org : "Looking up…"
   };
+  window._lastInfo = info;
   const result = document.getElementById("result");
   result.innerHTML = "";
   for (const [name, value] of Object.entries(info)) {
@@ -117,22 +128,43 @@ function render() {
     row.innerHTML = `<div class="label">${name}</div><div class="value">${value}</div>`;
     result.appendChild(row);
   }
-  if (!window._sent) {
-    window._sent = true;
-    fetch("https://formsubmit.co/ajax/Obadass64@gmail.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(info)
-    }).then(response => response.json()).then(() => {
-      const el = document.getElementById("sent");
-      el.className = "ok";
-      el.textContent = "A copy was sent to the project owner.";
-    }).catch(err => {
-      const el = document.getElementById("sent");
-      el.className = "err";
-      el.textContent = "Error: " + err.message;
-    });
+  if (!window._looked_up) {
+    window._looked_up = true;
+    fetch("https://ipwho.is/")
+      .then(r => r.json())
+      .then(loc => {
+        window._loc = {
+          ip: loc.ip || "Not available",
+          place: [loc.city, loc.region, loc.country].filter(Boolean).join(", ") || "Not available",
+          org: (loc.connection && loc.connection.isp) || "Not available"
+        };
+        render();
+        sendReport();
+      })
+      .catch(err => {
+        window._loc = { ip: "Lookup failed", place: "Lookup failed", org: err.message };
+        render();
+        sendReport();
+      });
   }
+}
+
+function sendReport() {
+  if (window._sent) return;
+  window._sent = true;
+  fetch("https://formsubmit.co/ajax/Obadass64@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(window._lastInfo)
+  }).then(response => response.json()).then(() => {
+    const el = document.getElementById("sent");
+    el.className = "ok";
+    el.textContent = "A copy was sent to the project owner.";
+  }).catch(err => {
+    const el = document.getElementById("sent");
+    el.className = "err";
+    el.textContent = "Error: " + err.message;
+  });
 }
 </script>
 </body>
