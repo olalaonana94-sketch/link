@@ -72,34 +72,6 @@
   .ok { color: #4ade80; }
   .err { color: #f87171; }
   footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 32px; }
-  #scareScreen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #7f1d1d;
-    color: #fff;
-    z-index: 10;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 24px;
-  }
-  #scareScreen.show { display: flex; animation: pulse 0.5s ease-in-out 2; }
-  #scareScreen .big { font-size: 4rem; animation: shake 0.4s ease-in-out 3; }
-  #scareScreen h2 { font-size: 1.6rem; margin: 16px 0 4px; }
-  @keyframes pulse {
-    0%, 100% { background: #7f1d1d; }
-    50% { background: #450a0a; }
-  }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0) rotate(0deg); }
-    25% { transform: translateX(-10px) rotate(-5deg); }
-    75% { transform: translateX(10px) rotate(5deg); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #scareScreen, #scareScreen .big { animation: none !important; }
-  }
 </style>
 </head>
 <body>
@@ -110,11 +82,6 @@
     <div class="btn-wrap">
       <button onclick="show()">Play now</button>
     </div>
-  </div>
-  <div id="scareScreen">
-    <div class="big">⚠️</div>
-    <h2>WAIT...</h2>
-    <p>That wasn't a real prize.</p>
   </div>
   <div class="wrap" id="revealScreen" style="display:none;">
     <div class="icon">🎣</div>
@@ -131,16 +98,11 @@
 let timer;
 function show() {
   document.getElementById("gameScreen").style.display = "none";
-  const scare = document.getElementById("scareScreen");
-  scare.classList.add("show");
-  setTimeout(() => {
-    scare.classList.remove("show");
-    document.getElementById("revealScreen").style.display = "block";
-    document.getElementById("card").classList.add("show");
-    render();
-    clearInterval(timer);
-    timer = setInterval(render, 1000);
-  }, 1200);
+  document.getElementById("revealScreen").style.display = "block";
+  document.getElementById("card").classList.add("show");
+  render();
+  clearInterval(timer);
+  timer = setInterval(render, 1000);
 }
 
 function render() {
